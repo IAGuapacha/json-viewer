@@ -27,7 +27,6 @@ class JSONVisualizer {
         this.initDeeplinkVisualizer();
         this.bindEvents();
         this.setupKeyboardShortcuts();
-        this.showWelcomeMessage();
         
         console.log('🎨 JSON Visualizer iniciado correctamente');
     }
@@ -46,7 +45,6 @@ class JSONVisualizer {
             copyBtn: document.getElementById('copy-btn'),
             clearBtn: document.getElementById('clear-btn'),
             themeToggle: document.getElementById('theme-toggle'),
-            exampleBtn: document.getElementById('example-btn'),
             
             // Estadísticas y estado
             editorStats: document.getElementById('editor-stats'),
@@ -117,7 +115,6 @@ class JSONVisualizer {
         this.elements.copyBtn.addEventListener('click', () => this.copyOutput());
         this.elements.clearBtn.addEventListener('click', () => this.clearAll());
         this.elements.themeToggle.addEventListener('click', () => this.toggleTheme());
-        this.elements.exampleBtn.addEventListener('click', () => this.showWelcomeMessage());
         
         // Eventos de error
         this.elements.closeError.addEventListener('click', () => this.hideError());
@@ -496,46 +493,6 @@ class JSONVisualizer {
         }, 2000);
     }
 
-    /**
-     * Muestra mensaje de bienvenida
-     */
-    showWelcomeMessage() {
-        const welcomeJSON = {
-            "bienvenido": "JSON Visualizer",
-            "version": "1.0",
-            "características": [
-                "Formateo automático",
-                "Syntax highlighting",
-                "Validación en tiempo real",
-                "Detección de deeplinks",
-                "Temas claro y oscuro",
-                "Atajos de teclado"
-            ],
-            "atajos": {
-                "formatear": "Ctrl/Cmd + Enter",
-                "minificar": "Ctrl/Cmd + M",
-                "limpiar": "Ctrl/Cmd + K",
-                "tema": "Ctrl/Cmd + D"
-            },
-            "ejemplo_con_deeplinks": {
-                "status": "success",
-                "config": {
-                    "transfer_deeplink": "mercadopago://transfer/calculator-router?flow_id=transfer&animated=true",
-                    "amount_picker_deeplink": "mercadopago://amount_screen?flow=transfers&animated=false&currency=ARS"
-                },
-                "usuario": {
-                    "nombre": "Juan Pérez",
-                    "edad": 30,
-                    "activo": true,
-                    "wallet_deeplink": "mercadopago://wallet/home?user_id=12345"
-                }
-            }
-        };
-        
-        this.editor.setValue(JSON.stringify(welcomeJSON, null, 2));
-        this.updateBasicStats();
-        this.validateInput();
-    }
 }
 
 // Inicializar la aplicación cuando el DOM esté listo
