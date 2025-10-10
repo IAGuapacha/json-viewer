@@ -5,6 +5,11 @@
     box-sizing: border-box;
 }
 
+html,
+body {
+    overscroll-behavior-y: none;
+}
+
 :root {
     /* Colores principales */
     --primary-color: #3b82f6;
@@ -57,9 +62,9 @@ body {
 }
 
 .container {
-    max-width: 1400px;
-    margin: 0 auto;
-    padding: var(--spacing-md);
+    width: 100%;
+    margin: 0;
+    padding: 0;
     min-height: 100vh;
     display: flex;
     flex-direction: column;
@@ -68,108 +73,132 @@ body {
 /* Header */
 .header {
     text-align: center;
-    margin-bottom: var(--spacing-xl);
-    padding: var(--spacing-lg);
-    background: linear-gradient(135deg, var(--bg-secondary) 0%, var(--bg-tertiary) 100%);
-    border-radius: var(--border-radius);
-    box-shadow: var(--shadow-sm);
+    padding: var(--spacing-xs) var(--spacing-md);
+    background: var(--primary-color);
+    color: white;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
 }
 
 .header h1 {
-    font-size: var(--font-size-2xl);
-    font-weight: 700;
-    color: var(--primary-color);
-    margin-bottom: var(--spacing-sm);
-}
-
-.header p {
-    color: var(--text-secondary);
     font-size: var(--font-size-lg);
-    margin-bottom: var(--spacing-lg);
+    font-weight: 600;
+    margin: 0;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
 }
 
 /* Controls */
 .controls {
     display: flex;
-    gap: var(--spacing-md);
+    gap: var(--spacing-sm);
     justify-content: center;
     flex-wrap: wrap;
+    padding: var(--spacing-sm);
+    background: var(--primary-color);
+    color: white;
+    position: sticky;
+    z-index: 99;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
 }
 
 .btn {
-    padding: var(--spacing-sm) var(--spacing-lg);
-    border: none;
+    padding: var(--spacing-xs) var(--spacing-md);
+    border: 1px solid rgba(255, 255, 255, 0.3);
     border-radius: var(--border-radius);
-    font-size: var(--font-size-base);
+    font-size: var(--font-size-sm);
     font-weight: 500;
     cursor: pointer;
     transition: all 0.2s ease;
-    display: inline-flex;
+    display: flex;
     align-items: center;
     gap: var(--spacing-xs);
-    min-width: 120px;
+    text-decoration: none;
+    min-width: 100px;
     justify-content: center;
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
 }
 
 .btn:hover {
+    background: rgba(255, 255, 255, 0.2);
+    border-color: rgba(255, 255, 255, 0.5);
     transform: translateY(-1px);
-    box-shadow: var(--shadow-md);
 }
 
 .btn:active {
     transform: translateY(0);
+    background: rgba(255, 255, 255, 0.15);
 }
 
 .btn-primary {
-    background-color: var(--primary-color);
-    color: white;
+    background: rgba(59, 130, 246, 0.2);
+    border-color: rgba(59, 130, 246, 0.4);
 }
 
 .btn-primary:hover {
-    background-color: #2563eb;
+    background: rgba(59, 130, 246, 0.3);
+    border-color: rgba(59, 130, 246, 0.6);
 }
 
 .btn-secondary {
-    background-color: var(--bg-tertiary);
-    color: var(--text-primary);
-    border: 1px solid var(--border-color);
+    background: rgba(107, 114, 128, 0.2);
+    border-color: rgba(107, 114, 128, 0.4);
 }
 
 .btn-secondary:hover {
-    background-color: var(--bg-secondary);
+    background: rgba(107, 114, 128, 0.3);
+    border-color: rgba(107, 114, 128, 0.6);
+}
+
+.btn-success {
+    background: rgba(16, 185, 129, 0.2);
+    border-color: rgba(16, 185, 129, 0.4);
+}
+
+.btn-success:hover {
+    background: rgba(16, 185, 129, 0.3);
+    border-color: rgba(16, 185, 129, 0.6);
 }
 
 .btn-danger {
-    background-color: var(--danger-color);
-    color: white;
+    background: rgba(239, 68, 68, 0.2);
+    border-color: rgba(239, 68, 68, 0.4);
 }
 
 .btn-danger:hover {
-    background-color: #dc2626;
+    background: rgba(239, 68, 68, 0.3);
+    border-color: rgba(239, 68, 68, 0.6);
 }
 
-.btn-theme {
-    background-color: var(--secondary-color);
-    color: white;
+.btn-warning {
+    background: rgba(245, 158, 11, 0.2);
+    border-color: rgba(245, 158, 11, 0.4);
 }
 
-.btn-theme:hover {
-    background-color: #4b5563;
+.btn-warning:hover {
+    background: rgba(245, 158, 11, 0.3);
+    border-color: rgba(245, 158, 11, 0.6);
 }
 
 .btn-info {
-    background-color: var(--warning-color);
-    color: white;
+    background: rgba(245, 158, 11, 0.2);
+    border-color: rgba(245, 158, 11, 0.4);
 }
 
 .btn-info:hover {
-    background-color: #d97706;
+    background: rgba(245, 158, 11, 0.3);
+    border-color: rgba(245, 158, 11, 0.6);
 }
 
 /* Main Content */
 .main-content {
     flex: 1;
-    margin-bottom: var(--spacing-xl);
+    display: flex;
+    flex-direction: column;
+    padding: 0 var(--spacing-md);
+    max-width: 100%;
 }
 
 .editor-section {
@@ -177,11 +206,13 @@ body {
     flex-direction: column;
     background-color: var(--bg-secondary);
     border-radius: var(--border-radius);
-    padding: var(--spacing-lg);
+    padding: var(--spacing-md);
     box-shadow: var(--shadow-sm);
     border: 1px solid var(--border-color);
-    height: calc(100vh - 300px);
-    min-height: 500px;
+    height: calc(100vh - 200px);
+    min-height: 600px;
+    width: 100%;
+    max-width: 100%;
 }
 
 .section-header {
@@ -346,41 +377,47 @@ body {
 /* Responsive Design */
 @media (max-width: 1024px) {
     .editor-section {
-        height: calc(100vh - 350px);
-        min-height: 400px;
+        height: calc(100vh - 180px);
+        min-height: 500px;
+        padding: var(--spacing-sm);
     }
     
     .controls {
-        gap: var(--spacing-sm);
+        gap: var(--spacing-xs);
+        padding: var(--spacing-xs);
     }
     
     .btn {
-        min-width: 100px;
-        padding: var(--spacing-sm) var(--spacing-md);
+        min-width: 80px;
+        padding: var(--spacing-xs) var(--spacing-sm);
+        font-size: 0.75rem;
+    }
+    
+    .main-content {
+        padding: 0 var(--spacing-sm);
     }
 }
 
 @media (max-width: 768px) {
-    .container {
-        padding: var(--spacing-sm);
-    }
-    
     .header {
-        padding: var(--spacing-md);
+        padding: var(--spacing-xs);
     }
     
     .header h1 {
-        font-size: var(--font-size-xl);
+        font-size: var(--font-size-base);
     }
     
     .controls {
-        flex-direction: column;
-        align-items: center;
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: var(--spacing-xs);
+        padding: var(--spacing-xs);
     }
     
     .btn {
-        width: 100%;
-        max-width: 200px;
+        min-width: 70px;
+        padding: var(--spacing-xs);
+        font-size: 0.7rem;
     }
     
     .section-header {
@@ -389,16 +426,10 @@ body {
         gap: var(--spacing-sm);
     }
     
-    .error-container {
-        top: var(--spacing-sm);
-        right: var(--spacing-sm);
-        left: var(--spacing-sm);
-        max-width: none;
-    }
-    
     .editor-section {
-        height: calc(100vh - 400px);
-        min-height: 350px;
+        height: calc(100vh - 200px);
+        min-height: 400px;
+        padding: var(--spacing-sm);
     }
     
     .status-bar {
@@ -406,21 +437,25 @@ body {
         gap: var(--spacing-sm);
         align-items: flex-start;
     }
+    
+    .main-content {
+        padding: 0 var(--spacing-xs);
+    }
 }
 
 @media (max-width: 480px) {
     .header h1 {
-        font-size: var(--font-size-lg);
-    }
-    
-    .header p {
         font-size: var(--font-size-base);
     }
     
+    .header p {
+        font-size: var(--font-size-sm);
+    }
+    
     .editor-section {
-        padding: var(--spacing-md);
-        height: calc(100vh - 450px);
-        min-height: 300px;
+        padding: var(--spacing-xs);
+        height: calc(100vh - 350px);
+        min-height: 350px;
     }
     
     .CodeMirror {
@@ -430,6 +465,10 @@ body {
     .status-bar {
         padding: var(--spacing-xs) var(--spacing-sm);
         font-size: 0.75rem;
+    }
+    
+    .controls {
+        padding: var(--spacing-xs);
     }
 }
 
@@ -589,20 +628,12 @@ body {
     background-color: var(--bg-tertiary);
     border-radius: 4px;
     min-height: 32px;
-}
-
-.param-content {
-    display: flex;
-    align-items: flex-start;
-    gap: var(--spacing-xs);
-    flex: 1;
     min-width: 0;
     flex-wrap: wrap;
 }
 
 .param-key {
     font-weight: 500;
-    color: var(--text-secondary);
     font-size: var(--font-size-sm);
     flex-shrink: 0;
 }
