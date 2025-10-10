@@ -1,0 +1,61 @@
+/* Tema Claro - Variables CSS */
+:root {
+    /* Colores principales */
+    --primary-color: #3b82f6;
+    --secondary-color: #6b7280;
+    --success-color: #10b981;
+    --warning-color: #f59e0b;
+    --danger-color: #ef4444;
+    
+    /* Colores de fondo */
+    --bg-primary: #ffffff;
+    --bg-secondary: #f8fafc;
+    --bg-tertiary: #f1f5f9;
+    
+    /* Colores de texto */
+    --text-primary: #1f2937;
+    --text-secondary: #6b7280;
+    --text-muted: #9ca3af;
+    
+    /* Bordes */
+    --border-color: #e5e7eb;
+    
+    /* JSON Syntax Highlighting - Tema Claro */
+    --json-string: #059669;     /* Verde para strings */
+    --json-number: #dc2626;     /* Rojo para números */
+    --json-boolean: #7c3aed;    /* Púrpura para booleanos */
+    --json-null: #6b7280;       /* Gris para null */
+    --json-key: #1f2937;        /* Negro para keys */
+    --json-punctuation: #374151; /* Gris oscuro para puntuación */
+    --json-comment: #9ca3af;    /* Gris claro para comentarios */
+}
+
+/* Personalización de Prism.js para tema claro */
+.token.string {
+    color: var(--json-string) !important;
+}
+
+.token.number {
+    color: var(--json-number) !important;
+}
+
+.token.boolean {
+    color: var(--json-boolean) !important;
+}
+
+.token.null {
+    color: var(--json-null) !important;
+}
+
+.token.property {
+    color: var(--json-key) !important;
+}
+
+.token.punctuation {
+    color: var(--json-punctuation) !important;
+}
+
+.token.comment {
+    color: var(--json-comment) !important;
+    font-style: italic;
+}

@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JSON Visualizer - Formateador y Visualizador</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/themes/light.css" id="theme-link">
+    <!-- CodeMirror CSS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/6.65.7/codemirror.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/6.65.7/theme/material.min.css" id="codemirror-theme">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1>🎨 JSON Visualizer</h1>
+            <p>Formatea, valida y visualiza tus archivos JSON de manera elegante</p>
+            
+            <!-- Controls -->
+            <div class="controls">
+                <button id="format-btn" class="btn btn-primary">
+                    📝 Formatear & Validar
+                </button>
+                <button id="minify-btn" class="btn btn-secondary">
+                    🗜️ Minificar
+                </button>
+                <button id="copy-btn" class="btn btn-secondary">
+                    📋 Copiar Todo
+                </button>
+                <button id="clear-btn" class="btn btn-danger">
+                    🗑️ Limpiar
+                </button>
+                <button id="theme-toggle" class="btn btn-theme">
+                    🌙 Tema
+                </button>
+                <button id="example-btn" class="btn btn-info">
+                    💡 Ejemplo
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Editor Section -->
+            <section class="editor-section">
+                <div class="section-header">
+                    <h2>✨ Editor JSON Interactivo</h2>
+                    <div class="section-info">
+                        <span id="editor-stats">0 caracteres</span>
+                        <span id="validation-status" class="status-indicator">Escribe tu JSON...</span>
+                    </div>
+                </div>
+                <div class="editor-container">
+                    <div id="json-editor"></div>
+                </div>
+                
+                <!-- Status Bar -->
+                <div class="status-bar">
+                    <div class="status-left">
+                        <span id="cursor-position">Línea 1, Columna 1</span>
+                        <span id="json-type"></span>
+                    </div>
+                    <div class="status-right">
+                        <span id="file-size">0 B</span>
+                        <span id="line-count">1 línea</span>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Deeplinks Panel -->
+        <div id="deeplinks-container"></div>
+
+        <!-- Error Display -->
+        <div id="error-container" class="error-container hidden">
+            <div class="error-content">
+                <span class="error-icon">⚠️</span>
+                <div class="error-details">
+                    <strong>Error de JSON:</strong>
+                    <span id="error-message"></span>
+                </div>
+                <button id="close-error" class="error-close">×</button>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Hecho con ❤️ para desarrolladores | JSON Visualizer v1.0</p>
+        </footer>
+    </div>
+
+    <!-- Scripts -->
+    <!-- CodeMirror Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/6.65.7/codemirror.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/6.65.7/mode/javascript/javascript.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/6.65.7/addon/edit/matchbrackets.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/6.65.7/addon/edit/closebrackets.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/6.65.7/addon/fold/foldcode.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/6.65.7/addon/fold/foldgutter.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/6.65.7/addon/fold/brace-fold.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/6.65.7/addon/selection/active-line.min.js"></script>
+    
+    <!-- App Scripts -->
+    <script src="js/formatter.js"></script>
+    <script src="js/validator.js"></script>
+    <script src="js/themes.js"></script>
+    <script src="js/deeplink-detector.js"></script>
+    <script src="js/deeplink-visualizer.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

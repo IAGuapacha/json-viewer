@@ -1,0 +1,79 @@
+/* Tema Oscuro - Variables CSS */
+:root {
+    /* Colores principales */
+    --primary-color: #60a5fa;
+    --secondary-color: #9ca3af;
+    --success-color: #34d399;
+    --warning-color: #fbbf24;
+    --danger-color: #f87171;
+    
+    /* Colores de fondo */
+    --bg-primary: #111827;
+    --bg-secondary: #1f2937;
+    --bg-tertiary: #374151;
+    
+    /* Colores de texto */
+    --text-primary: #f9fafb;
+    --text-secondary: #d1d5db;
+    --text-muted: #9ca3af;
+    
+    /* Bordes */
+    --border-color: #374151;
+    
+    /* JSON Syntax Highlighting - Tema Oscuro */
+    --json-string: #34d399;     /* Verde claro para strings */
+    --json-number: #fbbf24;     /* Amarillo para números */
+    --json-boolean: #a78bfa;    /* Púrpura claro para booleanos */
+    --json-null: #9ca3af;       /* Gris para null */
+    --json-key: #60a5fa;        /* Azul claro para keys */
+    --json-punctuation: #d1d5db; /* Gris claro para puntuación */
+    --json-comment: #6b7280;    /* Gris medio para comentarios */
+}
+
+/* Personalización de Prism.js para tema oscuro */
+.token.string {
+    color: var(--json-string) !important;
+}
+
+.token.number {
+    color: var(--json-number) !important;
+}
+
+.token.boolean {
+    color: var(--json-boolean) !important;
+}
+
+.token.null {
+    color: var(--json-null) !important;
+}
+
+.token.property {
+    color: var(--json-key) !important;
+}
+
+.token.punctuation {
+    color: var(--json-punctuation) !important;
+}
+
+.token.comment {
+    color: var(--json-comment) !important;
+    font-style: italic;
+}
+
+/* Ajustes específicos para el tema oscuro */
+body {
+    background-color: var(--bg-primary);
+}
+
+/* Scrollbar para tema oscuro */
+::-webkit-scrollbar-track {
+    background: var(--bg-tertiary);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--border-color);
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--text-muted);
+}
