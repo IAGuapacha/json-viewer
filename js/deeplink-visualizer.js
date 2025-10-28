@@ -194,16 +194,31 @@ class DeeplinkVisualizer {
 
         Object.entries(parameters).forEach(([key, value]) => {
             const escapedKey = this.escapeHtml(key);
-            const escapedValue = this.escapeHtml(value);
-            const paramText = `${key}=${value}`;
+            
+            // Intentar parsear y formatear si es JSON
+            let displayValue = value;
+            let isJSON = false;
+            try {
+                const parsed = JSON.parse(value);
+                if (typeof parsed === 'object' && parsed !== null) {
+                    displayValue = JSON.stringify(parsed, null, 2);
+                    isJSON = true;
+                }
+            } catch (e) {
+                // No es JSON válido, usar valor original
+            }
+            
+            const escapedValue = this.escapeHtml(displayValue);
+            // Escapar comillas para el atributo HTML
+            const paramText = String(value).replace(/"/g, '&quot;');
             
             html += `
-                <div class="parameter-item">
+                <div class="parameter-item ${isJSON ? 'json-param' : ''}">
                     <div class="param-content">
                         <span class="param-key">${escapedKey}:</span>
-                        <span class="param-value">"${escapedValue}"</span>
+                        <span class="param-value ${isJSON ? 'json-value' : ''}">${isJSON ? escapedValue : '"' + escapedValue + '"'}</span>
                     </div>
-                    <button class="btn-copy-small" data-text="${paramText}" title="Copiar parámetro">📋</button>
+                    <button class="btn-copy-small" data-text="${paramText}" title="Copiar valor">📋</button>
                 </div>
             `;
         });
@@ -222,9 +237,15 @@ class DeeplinkVisualizer {
         copyButtons.forEach(button => {
             button.addEventListener('click', async (e) => {
                 e.preventDefault();
-                const textToCopy = button.getAttribute('data-text');
+                let textToCopy = button.getAttribute('data-text');
                 
                 if (textToCopy) {
+                    // Decodificar entidades HTML
+                    textToCopy = textToCopy.replace(/&quot;/g, '"')
+                                           .replace(/&amp;/g, '&')
+                                           .replace(/&lt;/g, '<')
+                                           .replace(/&gt;/g, '>');
+                    
                     try {
                         await navigator.clipboard.writeText(textToCopy);
                         this.showCopyFeedback(button);
