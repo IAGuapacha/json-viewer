@@ -647,6 +647,29 @@ body {
     flex: 1;
 }
 
+.param-value.json-value {
+    white-space: pre-wrap;
+    word-break: break-word;
+    display: block;
+    background-color: var(--bg-secondary);
+    padding: var(--spacing-xs);
+    border-radius: 4px;
+    border-left: 3px solid var(--primary-color);
+    margin-top: var(--spacing-xs);
+}
+
+.parameter-item.json-param {
+    flex-direction: column;
+    align-items: stretch;
+}
+
+.parameter-item.json-param .param-content {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-xs);
+    width: 100%;
+}
+
 /* Copy Buttons */
 .btn-copy-deeplink,
 .btn-copy-small {
