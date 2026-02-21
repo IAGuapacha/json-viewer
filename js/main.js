@@ -34,7 +34,6 @@ class JSONVisualizer {
         this.initElements();
         this.initEditor();
         this.initDeeplinkVisualizer();
-        this.loadStarterContent();
         this.initTextUtilities();
         this.initDeeplinkInspector();
         this.bindEvents();
@@ -151,41 +150,6 @@ class JSONVisualizer {
      */
     initDeeplinkVisualizer() {
         this.deeplinkVisualizer = new DeeplinkVisualizer('deeplinks-container');
-    }
-
-    /**
-     * Carga un JSON de ejemplo para arrancar el editor
-     */
-    loadStarterContent() {
-        if (!this.editor || this.editor.getValue().trim()) {
-            return;
-        }
-
-        const starterJSON = {
-            project: 'JSON DevTools',
-            version: '2.4.0',
-            active: true,
-            theme: 'dark',
-            features: [
-                'Syntax Highlighting',
-                'Auto-formatting',
-                'Validation',
-                'Minification'
-            ],
-            author: {
-                role: 'UX Developer',
-                name: 'Lead Engineer'
-            },
-            stats: {
-                downloads: 14608,
-                stars: 892,
-                forks: 124
-            }
-        };
-
-        this.editor.setValue(JSON.stringify(starterJSON, null, 2));
-        this.updateBasicStats();
-        this.validateInput();
     }
 
     /**
