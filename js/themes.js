@@ -75,6 +75,12 @@ class ThemeManager {
         const theme = this.themes[themeName];
         this.currentTheme = themeName;
 
+        // Exponer tema activo para estilos globales.
+        document.documentElement.setAttribute('data-theme', themeName);
+        if (document.body) {
+            document.body.setAttribute('data-theme', themeName);
+        }
+
         // Actualizar CSS del tema
         this.updateThemeCSS(theme.cssFile);
         

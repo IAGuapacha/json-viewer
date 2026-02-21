@@ -1059,6 +1059,302 @@ body {
     display: none !important;
 }
 
+html[data-theme='light'] {
+    color-scheme: light;
+    --app-bg: #f4f7fb;
+    --app-bg-soft: #ffffff;
+    --app-surface: #ffffff;
+    --app-surface-2: #f8fbff;
+    --app-border: #d8e2ef;
+    --app-border-soft: #e4edf7;
+    --app-text: #1f2d3d;
+    --app-text-muted: #5e738c;
+    --app-primary: #2f86eb;
+    --app-danger: #d9485f;
+    --app-success: #1f9b62;
+    --app-warning: #b7841f;
+}
+
+html[data-theme='light'] body {
+    background:
+        radial-gradient(circle at 10% -20%, rgba(47, 134, 235, 0.17), transparent 44%),
+        radial-gradient(circle at 100% 0%, rgba(137, 188, 247, 0.22), transparent 40%),
+        var(--app-bg);
+    color: var(--app-text);
+}
+
+html[data-theme='light'] .topbar {
+    background: linear-gradient(180deg, #fdfefe, #f1f6fc);
+    border-bottom-color: var(--app-border);
+}
+
+html[data-theme='light'] .workspace-tabs {
+    background: #f2f7fd;
+    border-bottom-color: var(--app-border);
+}
+
+html[data-theme='light'] .workspace-tab {
+    color: #4f647c;
+}
+
+html[data-theme='light'] .workspace-tab:hover {
+    background: #e8f1fb;
+    color: #1d3754;
+}
+
+html[data-theme='light'] .workspace-tab.active {
+    background: #ddebfb;
+    border-color: #b9d0ea;
+    color: #133b69;
+}
+
+html[data-theme='light'] .icon-btn,
+html[data-theme='light'] .ghost-btn,
+html[data-theme='light'] .tool-btn,
+html[data-theme='light'] .deeplinks-toggle,
+html[data-theme='light'] .btn-copy-deeplink,
+html[data-theme='light'] .btn-copy-small {
+    background: #edf4fb;
+    border-color: #d3e0ed;
+    color: #4b6179;
+}
+
+html[data-theme='light'] .icon-btn:hover,
+html[data-theme='light'] .ghost-btn:hover,
+html[data-theme='light'] .tool-btn:hover,
+html[data-theme='light'] .deeplinks-toggle:hover,
+html[data-theme='light'] .btn-copy-deeplink:hover,
+html[data-theme='light'] .btn-copy-small:hover {
+    background: #dfeefc;
+    border-color: #afcae6;
+    color: #1e446f;
+}
+
+html[data-theme='light'] .tool-btn-primary {
+    background: #2f86eb;
+    color: #ffffff;
+    border-color: #2f86eb;
+}
+
+html[data-theme='light'] .tool-btn-primary:hover {
+    background: #2473cf;
+    border-color: #2473cf;
+    color: #ffffff;
+}
+
+html[data-theme='light'] .tool-btn-danger {
+    background: #fff2f4;
+    border-color: #eac4ca;
+    color: #ad374b;
+}
+
+html[data-theme='light'] .tool-btn-danger:hover {
+    background: #fde7eb;
+    border-color: #df9ca9;
+    color: #96273f;
+}
+
+html[data-theme='light'] .editor-workbench,
+html[data-theme='light'] .utility-workbench,
+html[data-theme='light'] .inspector-workbench,
+html[data-theme='light'] .deeplinks-panel,
+html[data-theme='light'] .inspector-sidebar,
+html[data-theme='light'] .inspector-detail {
+    background: linear-gradient(180deg, #ffffff 0%, #f6f9fd 100%);
+    border-color: var(--app-border);
+    box-shadow: 0 8px 26px rgba(21, 49, 84, 0.08);
+}
+
+html[data-theme='light'] .toolbar-row,
+html[data-theme='light'] .status-bar,
+html[data-theme='light'] .utility-head,
+html[data-theme='light'] .utility-column-head,
+html[data-theme='light'] .utility-meta,
+html[data-theme='light'] .utility-actions-row,
+html[data-theme='light'] .inspector-head,
+html[data-theme='light'] .inspector-pane-head,
+html[data-theme='light'] .deeplinks-header {
+    background: #f4f8fd;
+    border-color: var(--app-border-soft);
+    color: #425a74;
+}
+
+html[data-theme='light'] .meta-pill,
+html[data-theme='light'] .status-indicator,
+html[data-theme='light'] .utility-status,
+html[data-theme='light'] .inspector-list-badge {
+    background: #edf4fb;
+    border-color: #d2deeb;
+    color: #4f667e;
+}
+
+html[data-theme='light'] .status-indicator.valid,
+html[data-theme='light'] .utility-status.success {
+    background: #e8f8ef;
+    border-color: #bfe8cf;
+    color: #1f7b50;
+}
+
+html[data-theme='light'] .status-indicator.invalid,
+html[data-theme='light'] .status-indicator.error,
+html[data-theme='light'] .utility-status.error {
+    background: #ffeef1;
+    border-color: #f2c2cc;
+    color: #a33347;
+}
+
+html[data-theme='light'] .status-indicator.processing,
+html[data-theme='light'] .utility-status.info {
+    background: #fdf4e1;
+    border-color: #efd9ab;
+    color: #856020;
+}
+
+html[data-theme='light'] .editor-frame,
+html[data-theme='light'] .utility-column,
+html[data-theme='light'] .inspector-card,
+html[data-theme='light'] .deeplink-card,
+html[data-theme='light'] .parameter-item,
+html[data-theme='light'] .inspector-kv-item,
+html[data-theme='light'] .inspector-param-item,
+html[data-theme='light'] .inspector-payload-item {
+    border-color: #dce7f3;
+    background: #ffffff;
+}
+
+html[data-theme='light'] .utility-textarea,
+html[data-theme='light'] .inspector-payload-item pre {
+    background: #ffffff;
+    color: #1f2f43;
+    border-color: #d8e4f0;
+}
+
+html[data-theme='light'] .utility-textarea::placeholder {
+    color: #7a8ea4;
+}
+
+html[data-theme='light'] .inspector-list-item {
+    color: #314a65;
+    border-bottom-color: #e4edf7;
+}
+
+html[data-theme='light'] .inspector-list-item:hover {
+    background: #edf5fd;
+}
+
+html[data-theme='light'] .inspector-list-item.active {
+    background: #e0ecfa;
+    border-left-color: #2f86eb;
+}
+
+html[data-theme='light'] .inspector-list-title,
+html[data-theme='light'] .deeplink-url,
+html[data-theme='light'] .inspector-param-item strong,
+html[data-theme='light'] .inspector-payload-item h5 {
+    color: #1f5f98;
+}
+
+html[data-theme='light'] .inspector-list-url,
+html[data-theme='light'] .info-value,
+html[data-theme='light'] .inspector-param-item code,
+html[data-theme='light'] .inspector-kv-item code {
+    color: #2c4158;
+}
+
+html[data-theme='light'] .inspector-empty,
+html[data-theme='light'] .utility-description,
+html[data-theme='light'] .info-value-empty,
+html[data-theme='light'] .inspector-search::placeholder {
+    color: #6f8297;
+}
+
+html[data-theme='light'] .utility-title {
+    color: #1f476d;
+}
+
+html[data-theme='light'] .utility-description {
+    color: #566f88;
+}
+
+html[data-theme='light'] .utility-column-head h3,
+html[data-theme='light'] .inspector-pane-head h3 {
+    color: #516b86;
+}
+
+html[data-theme='light'] .inspector-card h4 {
+    color: #4f6984;
+}
+
+html[data-theme='light'] .mode-control,
+html[data-theme='light'] .toggle-control {
+    color: #48637f;
+}
+
+html[data-theme='light'] .inspector-search,
+html[data-theme='light'] .mode-select {
+    background: #ffffff;
+    border-color: #cfdeed;
+    color: #344f69;
+}
+
+html[data-theme='light'] .CodeMirror {
+    background: #ffffff !important;
+    color: #1f2f43 !important;
+}
+
+html[data-theme='light'] .CodeMirror-gutters {
+    background: #f2f7fd !important;
+    border-right: 1px solid #d7e3f0 !important;
+}
+
+html[data-theme='light'] .CodeMirror-linenumber {
+    color: #7891aa !important;
+}
+
+html[data-theme='light'] .CodeMirror-cursor {
+    border-left: 2px solid #2f86eb !important;
+}
+
+html[data-theme='light'] .CodeMirror-selected {
+    background: rgba(47, 134, 235, 0.14) !important;
+}
+
+html[data-theme='light'] .CodeMirror-activeline-background {
+    background: rgba(47, 134, 235, 0.08) !important;
+}
+
+html[data-theme='light'] .CodeMirror.cm-s-default .cm-property,
+html[data-theme='light'] .CodeMirror.cm-s-default .cm-string.cm-property,
+html[data-theme='light'] .CodeMirror.cm-s-default .cm-property.cm-string,
+html[data-theme='light'] .CodeMirror.cm-s-default .cm-string-2 {
+    color: #2366b6 !important;
+}
+
+html[data-theme='light'] .CodeMirror.cm-s-default .cm-string {
+    color: #14704a !important;
+}
+
+html[data-theme='light'] .CodeMirror.cm-s-default .cm-number {
+    color: #b85f15 !important;
+}
+
+html[data-theme='light'] .CodeMirror.cm-s-default .cm-atom,
+html[data-theme='light'] .CodeMirror.cm-s-default .cm-keyword {
+    color: #7a49b8 !important;
+}
+
+html[data-theme='light'] ::-webkit-scrollbar-track {
+    background: #f1f6fc;
+}
+
+html[data-theme='light'] ::-webkit-scrollbar-thumb {
+    background: #c6d7e8;
+}
+
+html[data-theme='light'] ::-webkit-scrollbar-thumb:hover {
+    background: #a9c3dd;
+}
+
 ::-webkit-scrollbar {
     width: 8px;
     height: 8px;
