@@ -1343,6 +1343,27 @@ html[data-theme='light'] .CodeMirror.cm-s-default .cm-keyword {
     color: #7a49b8 !important;
 }
 
+html[data-theme='light'] .inspector-json-key {
+    color: #2366b6;
+}
+
+html[data-theme='light'] .inspector-json-string {
+    color: #14704a;
+}
+
+html[data-theme='light'] .inspector-json-number {
+    color: #b85f15;
+}
+
+html[data-theme='light'] .inspector-json-boolean,
+html[data-theme='light'] .inspector-json-null {
+    color: #7a49b8;
+}
+
+html[data-theme='light'] .inspector-json-punctuation {
+    color: #6f8297;
+}
+
 html[data-theme='light'] ::-webkit-scrollbar-track {
     background: #f1f6fc;
 }
