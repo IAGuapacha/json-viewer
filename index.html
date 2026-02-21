@@ -3,72 +3,191 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>JSON Visualizer - Formateador y Visualizador</title>
+    <title>JSON DevTools - Editor IDE</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/styles.css">
-    <link rel="stylesheet" href="css/themes/light.css" id="theme-link">
+    <link rel="stylesheet" href="css/themes/dark.css" id="theme-link">
     <!-- CodeMirror CSS -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/6.65.7/codemirror.min.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/6.65.7/theme/material.min.css" id="codemirror-theme">
 </head>
 <body>
-    <div class="container">
-        <!-- Header -->
-        <header class="header">
-            <h1>🎨 JSON Visualizer</h1>
-            
-            <!-- Controls -->
-            <div class="controls">
-                <button id="format-btn" class="btn btn-primary">
-                    📝 Formatear & Validar
-                </button>
-                <button id="minify-btn" class="btn btn-secondary">
-                    🗜️ Minificar
-                </button>
-                <button id="copy-btn" class="btn btn-secondary">
-                    📋 Copiar Todo
-                </button>
-                <button id="clear-btn" class="btn btn-danger">
-                    🗑️ Limpiar
-                </button>
-                <button id="theme-toggle" class="btn btn-theme">
-                    🌙 Tema
-                </button>
+    <div class="ide-shell">
+        <header class="topbar">
+            <div class="brand">
+                <span class="brand-dot"></span>
+                <strong>JSON DevTools</strong>
+                <span class="version-pill">v2.4.0</span>
+            </div>
+
+            <div class="topbar-actions">
+                <button id="theme-toggle" class="icon-btn" title="Cambiar tema">☾</button>
+                <button class="ghost-btn" type="button">⚙ Settings</button>
+                <span class="avatar">JD</span>
             </div>
         </header>
 
-        <!-- Main Content -->
-        <main class="main-content">
-            <!-- Editor Section -->
-            <section class="editor-section">
-                <div class="section-header">
-                    <h2>✨ Editor JSON </h2>
-                    <div class="section-info">
-                        <span id="editor-stats">0 caracteres</span>
-                        <span id="validation-status" class="status-indicator">Escribe tu JSON...</span>
+        <nav class="workspace-tabs" aria-label="Módulos">
+            <button class="workspace-tab active" data-workspace="editor" type="button">JSON Editor</button>
+            <button class="workspace-tab" data-workspace="text" type="button">Text Utilities</button>
+            <button class="workspace-tab" data-workspace="inspector" type="button">Deeplink Inspector</button>
+            <button class="workspace-tab" type="button">+</button>
+        </nav>
+
+        <main class="workspace-main">
+            <section id="workspace-editor" class="workspace-view">
+                <section class="editor-workbench">
+                    <div class="toolbar-row">
+                        <div class="toolbar-left">
+                            <button id="format-btn" class="tool-btn tool-btn-primary">Format</button>
+                            <button id="minify-btn" class="tool-btn">Minify</button>
+                            <button id="copy-btn" class="tool-btn">Copy</button>
+                            <button id="clear-btn" class="tool-btn tool-btn-danger">Clear</button>
+                        </div>
+
+                        <div class="toolbar-right">
+                            <span id="editor-stats" class="meta-pill">0 caracteres</span>
+                            <span id="validation-status" class="status-indicator">Escribe tu JSON...</span>
+                        </div>
                     </div>
-                </div>
-                <div class="editor-container">
-                    <div id="json-editor"></div>
-                </div>
-                
-                <!-- Status Bar -->
-                <div class="status-bar">
-                    <div class="status-left">
-                        <span id="cursor-position">Línea 1, Columna 1</span>
-                        <span id="json-type"></span>
+
+                    <div class="editor-frame">
+                        <div id="json-editor"></div>
                     </div>
-                    <div class="status-right">
-                        <span id="file-size">0 B</span>
-                        <span id="line-count">1 línea</span>
+
+                    <div class="status-bar">
+                        <div class="status-left">
+                            <span id="cursor-position">Línea 1, Columna 1</span>
+                            <span id="json-type"></span>
+                        </div>
+                        <div class="status-right">
+                            <span id="line-count">1 línea</span>
+                            <span id="file-size">0 B</span>
+                        </div>
                     </div>
-                </div>
+                </section>
+
+                <div id="deeplinks-container"></div>
+            </section>
+
+            <section id="workspace-text" class="workspace-view hidden">
+                <section class="utility-workbench">
+                    <div class="utility-head">
+                        <div>
+                            <h2 class="utility-title">URL Encoder / Decoder</h2>
+                            <p class="utility-description">Convierte texto a formato URL-encoded y viceversa.</p>
+                        </div>
+                        <div class="utility-head-controls">
+                            <label class="mode-control">
+                                Modo:
+                                <select id="url-mode" class="mode-select">
+                                    <option value="auto" selected>Auto-detect</option>
+                                    <option value="encode">Forzar encode</option>
+                                    <option value="decode">Forzar decode</option>
+                                </select>
+                            </label>
+                            <label class="toggle-control" for="url-autoupdate">
+                                <input id="url-autoupdate" type="checkbox" checked>
+                                Auto-update
+                            </label>
+                            <button id="url-copy-btn" class="tool-btn" type="button">Copy output</button>
+                        </div>
+                    </div>
+
+                    <div class="utility-grid">
+                        <article class="utility-column">
+                            <div class="utility-column-head">
+                                <h3>Input</h3>
+                                <div class="utility-column-actions">
+                                    <button id="url-paste-btn" class="tool-btn" type="button">Paste</button>
+                                    <button id="url-clear-btn" class="tool-btn tool-btn-danger" type="button">Clear</button>
+                                </div>
+                            </div>
+                            <textarea id="url-input" class="utility-textarea" placeholder="Paste or type text/URL here..."></textarea>
+                            <p id="url-input-stats" class="utility-meta">0 chars</p>
+                        </article>
+
+                        <article class="utility-column">
+                            <div class="utility-column-head">
+                                <h3>Output</h3>
+                            </div>
+                            <textarea id="url-output" class="utility-textarea" readonly placeholder="Result will appear here"></textarea>
+                            <p id="url-output-stats" class="utility-meta">0 chars</p>
+                        </article>
+                    </div>
+
+                    <div class="utility-actions-row">
+                        <button id="url-encode-btn" class="tool-btn tool-btn-primary" type="button">URL Encode</button>
+                        <button id="url-decode-btn" class="tool-btn" type="button">URL Decode</button>
+                        <span id="url-status" class="utility-status">Ready</span>
+                    </div>
+                </section>
+            </section>
+
+            <section id="workspace-inspector" class="workspace-view hidden">
+                <section class="inspector-workbench">
+                    <div class="inspector-head">
+                        <div>
+                            <h2 class="utility-title">Deeplink Inspector</h2>
+                            <p class="utility-description">Analiza deeplinks detectados en el JSON del editor.</p>
+                        </div>
+                        <div class="inspector-head-controls">
+                            <input id="inspector-search" class="inspector-search" type="text" placeholder="Filtrar deeplinks...">
+                            <span id="inspector-summary" class="meta-pill">0 detectados</span>
+                        </div>
+                    </div>
+
+                    <div class="inspector-grid">
+                        <aside class="inspector-sidebar">
+                            <div class="inspector-pane-head">
+                                <h3>Detectados</h3>
+                                <span id="inspector-filter-summary" class="utility-meta-inline">0 visibles</span>
+                            </div>
+                            <div id="inspector-list" class="inspector-list"></div>
+                        </aside>
+
+                        <section class="inspector-detail">
+                            <div class="inspector-pane-head">
+                                <h3 id="inspector-selected-title">Selecciona un deeplink</h3>
+                            </div>
+
+                            <div class="inspector-detail-body">
+                                <article class="inspector-card">
+                                    <h4>Raw URL</h4>
+                                    <div class="inspector-raw-row">
+                                        <textarea id="inspector-raw" class="utility-textarea inspector-raw" readonly placeholder="Selecciona un deeplink para ver el detalle"></textarea>
+                                        <button id="inspector-copy-raw" class="tool-btn" type="button">Copy</button>
+                                    </div>
+                                </article>
+
+                                <article class="inspector-card">
+                                    <h4>Estructura</h4>
+                                    <div class="inspector-kv-grid">
+                                        <div class="inspector-kv-item"><span>Scheme</span><code id="inspector-scheme">-</code></div>
+                                        <div class="inspector-kv-item"><span>Host</span><code id="inspector-host">-</code></div>
+                                        <div class="inspector-kv-item"><span>Path</span><code id="inspector-path">-</code></div>
+                                        <div class="inspector-kv-item"><span>Query Params</span><code id="inspector-param-count">0</code></div>
+                                    </div>
+                                </article>
+
+                                <article class="inspector-card">
+                                    <h4>Parámetros</h4>
+                                    <div id="inspector-params" class="inspector-params"></div>
+                                </article>
+
+                                <article class="inspector-card">
+                                    <h4>Payloads JSON detectados</h4>
+                                    <div id="inspector-payloads" class="inspector-payloads"></div>
+                                </article>
+                            </div>
+                        </section>
+                    </div>
+                </section>
             </section>
         </main>
 
-        <!-- Deeplinks Panel -->
-        <div id="deeplinks-container"></div>
-
-        <!-- Error Display -->
         <div id="error-container" class="error-container hidden">
             <div class="error-content">
                 <span class="error-icon">⚠️</span>
@@ -79,14 +198,8 @@
                 <button id="close-error" class="error-close">×</button>
             </div>
         </div>
-
-        <!-- Footer -->
-        <footer class="footer">
-            <p>Hecho con ❤️ para desarrolladores | JSON Visualizer v1.0</p>
-        </footer>
     </div>
 
-    <!-- Scripts -->
     <!-- CodeMirror Scripts -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/6.65.7/codemirror.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/6.65.7/mode/javascript/javascript.min.js"></script>
@@ -96,7 +209,7 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/6.65.7/addon/fold/foldgutter.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/6.65.7/addon/fold/brace-fold.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/6.65.7/addon/selection/active-line.min.js"></script>
-    
+
     <!-- App Scripts -->
     <script src="js/formatter.js"></script>
     <script src="js/validator.js"></script>

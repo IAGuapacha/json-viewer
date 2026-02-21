@@ -4,11 +4,11 @@
 
 class DeeplinkDetector {
     constructor() {
-        // Regex para detectar deeplinks de MercadoPago
-        this.deeplinkRegex = /mercadopago:\/\/[^\s"'<>]+/gi;
+        // Regex para detectar custom schemes y universal links
+        this.deeplinkRegex = /\b(?:[a-z][a-z0-9+.-]*:\/\/[^\s"'<>]+|https?:\/\/[^\s"'<>]+)/gi;
         
-        // Schemes soportados (por ahora solo MercadoPago)
-        this.supportedSchemes = ['mercadopago'];
+        // Schemes conocidos, se pueden ampliar dinámicamente
+        this.supportedSchemes = ['mercadopago', 'http', 'https'];
     }
 
     /**
@@ -179,7 +179,7 @@ class DeeplinkDetector {
             return false;
         }
 
-        return this.deeplinkRegex.test(text);
+        return /\b(?:[a-z][a-z0-9+.-]*:\/\/[^\s"'<>]+|https?:\/\/[^\s"'<>]+)/i.test(text);
     }
 
     /**

@@ -49,9 +49,8 @@ class ThemeManager {
         if (savedTheme && this.themes[savedTheme]) {
             this.setTheme(savedTheme);
         } else {
-            // Detectar preferencia del sistema
-            const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-            this.setTheme(prefersDark ? 'dark' : 'light');
+            // El editor tipo IDE usa oscuro por defecto
+            this.setTheme('dark');
         }
     }
 
@@ -121,8 +120,13 @@ class ThemeManager {
     updateThemeButton(theme) {
         const themeButton = document.getElementById('theme-toggle');
         if (themeButton) {
-            themeButton.innerHTML = `${theme.icon} Tema`;
+            if (themeButton.classList.contains('icon-btn')) {
+                themeButton.textContent = theme.icon;
+            } else {
+                themeButton.innerHTML = `${theme.icon} Tema`;
+            }
             themeButton.title = `Cambiar a tema ${this.getNextTheme().name.toLowerCase()}`;
+            themeButton.setAttribute('aria-label', themeButton.title);
         }
     }
 
